@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steel Vanguard: koş, ateş et, 8 dev boss'u devir | Tarayıcıda dene</title>
+<meta name="description" content="Steel Vanguard, dev boss savaşlarıyla dolu bir 2D koş ve ateş et oyunu. 10 kahraman, 15 silah, 8 savaş bölgesi. Tarayıcında hemen dene, iPhone ve iPad'e ücretsiz indir.">
+<meta name="theme-color" content="#0d1830">
+<link rel="canonical" href="https://steelvanguardgame.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steel Vanguard">
+<meta property="og:description" content="Dünya düştü. Bir ekip hâlâ savaşıyor. 10 kahraman, 15 silah, 8 dev boss. Tarayıcında dene.">
+<meta property="og:image" content="https://steelvanguardgame.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://steelvanguardgame.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6844500157">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Steel Vanguard: Run & Gun","alternateName":"Steel Vanguard: Aksiyon Savaş","description":"Dev boss savaşlarıyla dolu 2D koş ve ateş et oyunu. 10 kahraman, 15 silah, 8 savaş bölgesi.","genre":["Action","Run and gun","Platformer"],"gamePlatform":["iOS"],"operatingSystem":"iOS 15+","applicationCategory":"Game","inLanguage":["tr","en","es","pt","de","fr","it","ru","id","pl"],"image":"https://steelvanguardgame.vercel.app/assets/img/og.jpg","url":"https://steelvanguardgame.vercel.app/","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Organization","name":"CyberWeb Studio"},"sameAs":["https://apps.apple.com/app/id6844500157","https://www.youtube.com/watch?v=810N8M2CJFI"]}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 1 4 14h6l-2 9L20 9h-7z"/></symbol>
+  <symbol id="nade" viewBox="0 0 24 24"><path d="M9 2h6v3h4v6h-2V7h-2v1a8 8 0 1 1-6 0z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3 2 14h6v7h8v-7h6z"/></symbol>
+  <symbol id="shot" viewBox="0 0 24 24"><path d="M10 2h4v4.3A6 6 0 0 1 17.7 10H22v4h-4.3A6 6 0 0 1 14 17.7V22h-4v-4.3A6 6 0 0 1 6.300 14H2v-4h4.3A6 6 0 0 1 10 6.300z"/></symbol>
+</defs></svg>
+
+<a class="skip" href="#bolgeler" data-en="Skip the game">Oyunu geç</a>
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/img/icon.webp" alt="" width="36" height="36"><span>Steel Vanguard</span></a>
+  <nav aria-label="Bölümler" class="nav-links">
+    <a href="#bolgeler" data-en="War zones">Bölgeler</a>
+    <a href="#ekip" data-en="Squad">Ekip</a>
+    <a href="#cephanelik" data-en="Arsenal">Cephanelik</a>
+    <a href="#fragman" data-en="Trailer">Fragman</a>
+  </nav>
+  <button class="lang" type="button" data-lang-toggle aria-label="Dil / Language"><b>TR</b> / EN</button>
+  <a class="btn gold small" href="https://apps.apple.com/app/id6844500157" rel="noopener" data-en="Download">İndir</a>
+</header>
+
+<main id="top">
+  <section class="stage" id="stage" aria-labelledby="title">
+    <canvas id="game" tabindex="0" aria-label="Oynanabilir Steel Vanguard sahnesi"></canvas>
+
+    <div class="intro" id="ov-menu">
+      <h1 id="title" aria-label="Steel Vanguard"><svg class="logo" viewBox="0 0 640 196" aria-hidden="true"><g class="edge"><text x="10" y="86">STEEL</text><text x="10" y="180">VANGUARD</text></g><text x="10" y="86" fill="#f4f7ff">STEEL</text><text x="10" y="180" fill="#e0302a">VANGUARD</text></svg></h1>
+      <p class="tag" data-en="The world has fallen. One squad still fights back.">Dünya düştü. Bir ekip hâlâ savaşıyor.</p>
+      <div class="row">
+        <button class="btn red big" type="button" id="btn-play" data-en="Play in your browser">Tarayıcında oyna</button>
+        <a class="btn navy big" href="https://apps.apple.com/app/id6844500157" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span data-en="Get it on the App Store">App Store'dan indir</span></a>
+      </div>
+      <p class="keys fine-only"><span data-en="Move">Hareket</span> <kbd>A</kbd><kbd>D</kbd> <span data-en="Jump twice">Çift zıpla</span> <kbd class="wide">Space</kbd> <span data-en="Fire">Ateş</span> <kbd>J</kbd> <span data-en="or mouse">ya da fare</span> <span data-en="Grenade">Bomba</span> <kbd>G</kbd> <span data-en="Special">Özel güç</span> <kbd>K</kbd></p>
+    </div>
+
+    <div class="hud" id="hud" hidden>
+      <div class="hud-me">
+        <p><b id="h-name"></b><span id="h-lives"></span></p>
+        <div class="bar hp"><i id="h-hp"></i></div>
+        <p class="sm"><span id="h-weapon"></span><b id="h-ammo"></b></p>
+        <div class="bar sp"><i id="h-sp"></i></div>
+      </div>
+      <div class="hud-boss" id="h-boss" hidden><p id="h-bname"></p><div class="bar boss"><i id="h-bhp"></i></div></div>
+      <div class="hud-btns">
+        <button type="button" id="btn-sound" aria-pressed="true" data-en="Sound">Ses</button>
+        <button type="button" id="btn-pause" data-en="Pause">Duraklat</button>
+      </div>
+    </div>
+
+    <div class="pad" id="pad" hidden>
+      <div><button type="button" data-k="left" aria-label="Sol"><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></button><button type="button" data-k="right" aria-label="Sağ"><svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></button></div>
+      <div class="acts"><button type="button" data-k="nade" aria-label="Bomba"><svg><use href="#nade"/></svg></button><button type="button" data-k="special" aria-label="Özel güç"><svg><use href="#bolt"/></svg></button><button type="button" data-k="jump" aria-label="Zıpla"><svg><use href="#arrow"/></svg></button><button type="button" data-k="fire" class="fire" aria-label="Ateş"><svg><use href="#shot"/></svg></button></div>
+    </div>
+
+    <div class="panel" id="ov-pause" hidden role="dialog" aria-labelledby="pause-t">
+      <h2 id="pause-t" data-en="Paused">Duraklatıldı</h2>
+      <button class="btn red big" type="button" id="btn-resume" data-en="Continue">Devam et</button>
+      <button class="btn navy" type="button" id="btn-quit" data-en="Leave the mission">Görevden çık</button>
+    </div>
+    <div class="panel" id="ov-end" hidden role="dialog" aria-labelledby="end-t">
+      <h2 id="end-t"></h2>
+      <p id="end-p"></p>
+      <button class="btn red big" type="button" id="btn-next"></button>
+      <button class="btn navy" type="button" id="btn-again" data-en="Play again">Tekrar oyna</button>
+      <a class="btn navy" href="https://apps.apple.com/app/id6844500157" rel="noopener" data-en="Get the full game">Tam oyunu indir</a>
+      <button class="link" type="button" id="btn-menu" data-en="Back to the site">Siteye dön</button>
+    </div>
+  </section>
+
+  <section class="zones" id="bolgeler" aria-labelledby="z-t">
+    <div class="wrap head">
+      <h2 id="z-t" data-en="Eight fronts, and something huge waiting at the end of each">Sekiz cephe, her birinin sonunda dev bir savaş makinesi</h2>
+      <p data-en="Pick a front to see its boss. Every one of them is playable right here.">Bir cephe seç, boss'unu gör. Hepsini burada oynayabilirsin.</p>
+    </div>
+    <div class="slats" id="slats"></div>
+  </section>
+
+  <section class="squad" id="ekip" aria-labelledby="s-t">
+    <div class="wrap head">
+      <h2 id="s-t" data-en="Ten soldiers, ten special powers">On asker, on özel güç</h2>
+      <p data-en="Tap a soldier to put them on the field.">Bir askere dokun, sahaya o çıksın.</p>
+    </div>
+    <div class="wrap brief" id="brief" aria-live="polite">
+      <div><h3 id="b-name"></h3><p class="role" id="b-role"></p><p id="b-desc"></p></div>
+      <div><h4 id="b-sname"></h4><p id="b-sdesc"></p></div>
+      <dl id="b-stats"></dl>
+      <button class="btn red" type="button" id="b-play"></button>
+    </div>
+    <div class="line" id="line"></div>
+  </section>
+
+  <section class="arsenal" id="cephanelik" aria-labelledby="a-t">
+    <div class="wrap head">
+      <h2 id="a-t" data-en="Try all fifteen weapons">On beş silahın hepsini dene</h2>
+      <p data-en="Pick one and watch it on the range. The numbers are the game's own.">Birini seç, poligonda izle. Değerler oyundakiyle aynı.</p>
+    </div>
+    <div class="wrap bench">
+      <div class="rack" id="rack"></div>
+      <div class="range">
+        <canvas id="range" aria-hidden="true"></canvas>
+        <div class="spec" aria-live="polite"><h3 id="w-name"></h3><p id="w-type"></p><dl id="w-stats"></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" id="fragman" aria-labelledby="f-t">
+    <div class="wrap">
+      <h2 id="f-t" data-en="35 seconds of trailer">35 saniyelik fragman</h2>
+      <button class="video" type="button" id="video" aria-label="Fragmanı oynat"><img src="assets/shots/tr_1.webp" data-src-en="assets/shots/en_1.webp" alt="" width="1280" height="720" loading="lazy"><span class="btn red big" data-en="Watch the trailer">Fragmanı izle</span></button>
+      <div class="shots">
+        <img src="assets/shots/tr_2.webp" data-src-en="assets/shots/en_2.webp" alt="Ice Fortress, Frost Engine boss" width="1280" height="720" loading="lazy">
+        <img src="assets/shots/tr_3.webp" data-src-en="assets/shots/en_3.webp" alt="Lost City" width="1280" height="720" loading="lazy">
+        <img src="assets/shots/tr_4.webp" data-src-en="assets/shots/en_4.webp" alt="Red Desert" width="1280" height="720" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="get" id="indir" aria-labelledby="g-t">
+    <div class="wrap get-in">
+      <div>
+        <h2 id="g-t" data-en="Join the fight, commander">Savaşa katıl komutan</h2>
+        <p data-en="Free on iPhone and iPad. The full game adds secret chests, daily missions, upgrades and 24 stars to collect.">iPhone ve iPad'de ücretsiz. Tam oyunda gizli sandıklar, günlük görevler, geliştirmeler ve toplanacak 24 yıldız da var.</p>
+        <ul>
+          <li data-en="No real-money purchases, everything is earned by playing">Gerçek parayla satın alma yok, her şey oynayarak kazanılır</li>
+          <li data-en="No forced ads">Zorunlu reklam yok</li>
+          <li data-en="Plays offline">İnternetsiz oynanır</li>
+          <li data-en="10 languages, including English">Türkçe dahil 10 dil</li>
+        </ul>
+        <div class="row">
+          <a class="btn navy big" href="https://apps.apple.com/app/id6844500157" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span data-en="Get it on the App Store">App Store'dan indir</span></a>
+          <p class="soon" data-en="The Android version is in testing and coming to Google Play.">Android sürümü testte, yakında Google Play'de.</p>
+        </div>
+      </div>
+      <figure class="fine-only"><img src="assets/img/qr-appstore.svg" alt="App Store QR kodu" width="170" height="170"><figcaption data-en="Scan with your iPhone">iPhone'unla okut</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 CyberWeb Studio</span><nav aria-label="Alt menü"><a href="destek/" data-en="Support">Destek</a><a href="gizlilik/" data-en="Privacy">Gizlilik</a><a href="https://www.youtube.com/@CyberWebStudioPlay" rel="noopener">YouTube</a></nav></div></footer>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
